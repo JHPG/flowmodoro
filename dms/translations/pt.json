@@ -1,0 +1,104 @@
+{
+    "Ready": {
+        "Ready": "Pronto"
+    },
+    "Focus as long as you like; break = focus ÷ %1": {
+        "Focus as long as you like; break = focus ÷ %1": "Foque o quanto quiser; pausa = foco ÷ %1"
+    },
+    "Start focus": {
+        "Start focus": "Iniciar foco"
+    },
+    "Focus": {
+        "Focus": "Foco"
+    },
+    "Break earned: %1": {
+        "Break earned: %1": "Pausa acumulada: %1"
+    },
+    "Reset": {
+        "Reset": "Reset"
+    },
+    "Take a break": {
+        "Take a break": "Descansar"
+    },
+    "Break": {
+        "Break": "Pausa"
+    },
+    "Rest · %1 so far": {
+        "Rest · %1 so far": "Descanse · %1 até agora"
+    },
+    "Late by: %1": {
+        "Late by: %1": "Atraso: %1"
+    },
+    "End break": {
+        "End break": "Encerrar pausa"
+    },
+    "Focused %1 → %2 break": {
+        "Focused %1 → %2 break": "Foco %1 → pausa de %2"
+    },
+    "Break over": {
+        "Break over": "Pausa acabou"
+    },
+    "Time to get back to focus": {
+        "Time to get back to focus": "Hora de voltar ao foco"
+    },
+    "Still on break": {
+        "Still on break": "Ainda na pausa"
+    },
+    "The break ended %1 minutes ago": {
+        "The break ended %1 minutes ago": "A pausa acabou há %1 minutos"
+    },
+    "Timer": {
+        "Timer": "Timer"
+    },
+    "Stats": {
+        "Stats": "Estatísticas"
+    },
+    "Focus today": {
+        "Focus today": "Foco hoje"
+    },
+    "Last 7 days": {
+        "Last 7 days": "Últimos 7 dias"
+    },
+    "No focus yet": {
+        "No focus yet": "Nenhum foco ainda"
+    },
+    "Today": {
+        "Today": "Hoje"
+    },
+    "Sessions": {
+        "Sessions": "Sessões"
+    },
+    "Average": {
+        "Average": "Média"
+    },
+    "Longest": {
+        "Longest": "Maior"
+    },
+    "Breaks taken": {
+        "Breaks taken": "Pausas feitas"
+    },
+    "Mon": {
+        "Mon": "Seg"
+    },
+    "Tue": {
+        "Tue": "Ter"
+    },
+    "Wed": {
+        "Wed": "Qua"
+    },
+    "Thu": {
+        "Thu": "Qui"
+    },
+    "Fri": {
+        "Fri": "Sex"
+    },
+    "Sat": {
+        "Sat": "Sáb"
+    },
+    "Sun": {
+        "Sun": "Dom"
+    },
+    "%1 late · +%2": {
+        "%1 late · +%2": "%1 atrasadas · +%2"
+    }
+}

@@ -90,6 +90,21 @@ flatpak install --user flathub org.flatpak.Builder org.freedesktop.Sdk.Extension
 just flatpak
 ```
 
+## Dux Modular Shell (DMS)
+
+The same timer also runs as a DMS plugin, in `dms/`: a bar pill (icon while idle, then the
+clock) with a popout holding the Timer and Stats tabs. It is a QML/JS port of this applet,
+not a wrapper: the logic lives in `dms/Flowmodoro.js` (tests in `dms/tests/`, run with
+`just dms-test`). It reads and writes the same state file and history file, so stats carry
+over between COSMIC and DMS.
+
+- One daemon per shell owns the timer; every monitor's pill reads it.
+- Strings follow the DMS locale (Settings → Locale); translations in `dms/translations/`.
+- Keybind-friendly IPC: `dms ipc call flowmodoro start|takeBreak|stop|status`.
+
+Install: `just dms-install`, then add **Flowmodoro** to a bar in Settings → DankBar layout.
+After editing the plugin, `just dms-reload`.
+
 ## Development
 
 ```sh

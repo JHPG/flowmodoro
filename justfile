@@ -36,3 +36,19 @@ flatpak:
 validate:
     appstreamcli validate --no-net data/{{id}}.metainfo.xml
     desktop-file-validate data/{{id}}.desktop
+
+# --- DMS / Dux Modular Shell plugin (dms/) ---
+
+dms_dir := env_var('HOME') / ".config/dms/plugins/flowmodoro"
+
+# test the plugin's JS logic (TZ fixed so the stats' day boundaries are stable)
+dms-test:
+    cd dms && TZ=UTC bun test
+
+# link the plugin into DMS and enable it; add "flowmodoro" to a bar in Settings
+dms-install:
+    ln -sfn {{justfile_directory()}}/dms {{dms_dir}}
+    dms ipc call plugins enable flowmodoro
+
+dms-reload:
+    dms ipc call plugins reload flowmodoro

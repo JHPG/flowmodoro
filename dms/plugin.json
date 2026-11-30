@@ -1,0 +1,18 @@
+{
+    "id": "flowmodoro",
+    "name": "Flowmodoro",
+    "description": "Focus for as long as you're in flow, then take a break worth a fifth of it.",
+    "version": "0.1.0",
+    "author": "JHPG",
+    "license": "GPL-3.0-only",
+    "icon": "timer",
+    "type": "composite",
+    "capabilities": ["daemon", "dankbar-widget"],
+    "components": {
+        "daemon": "./FlowmodoroDaemon.qml",
+        "widget": "./FlowmodoroWidget.qml"
+    },
+    "requires_dms": ">=1.6.0",
+    "requires": ["notify-send"],
+    "permissions": ["settings_read", "process"]
+}
