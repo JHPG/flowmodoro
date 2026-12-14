@@ -9,6 +9,8 @@
     "--socket=wayland",
     "--device=dri",
     "--filesystem=xdg-config/cosmic:ro",
+    "--filesystem=xdg-run/flowmodoro:create",
+    "--filesystem=xdg-data/flowmodoro:create",
     "--talk-name=com.system76.CosmicSettingsDaemon",
     "--talk-name=com.system76.CosmicSettingsDaemon.*",
     "--talk-name=org.freedesktop.Notifications"

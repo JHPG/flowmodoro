@@ -25,7 +25,7 @@
   `data/*.metainfo.xml` translations in sync when adding a language.
 - Keep `README.md` in sync: when a feature or substantial change lands, update the README in
   the same pass (new behaviour, table rows, install steps, screenshots under `data/`).
-- The shared state file (`$XDG_RUNTIME_DIR/flowmodoro`, one process per monitor) plus the
-  one-shot markers `flowmodoro.over` / `flowmodoro.late` are the cross-process protocol.
+- The shared state file (`$XDG_RUNTIME_DIR/flowmodoro/state`, one process per monitor) plus the
+  one-shot markers `over` / `late` beside it are the cross-process protocol.
   A live check is possible without installing: run `target/release/<name>` by hand and poke
   that file, but a standalone copy is NOT the panel — it proves logic, not the rendered UI.

@@ -15,7 +15,7 @@ Item {
     property string pluginId: "flowmodoro"
     property var pluginService: null
 
-    readonly property string statePath: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/flowmodoro"
+    readonly property string statePath: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/flowmodoro/state"
     readonly property string historyPath: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/flowmodoro/history"
     readonly property string notifyIcon: Qt.resolvedUrl("assets/flowmodoro.png").toString().replace("file://", "")
 
@@ -92,10 +92,11 @@ Item {
         Quickshell.execDetached(["notify-send", "-a", "Flowmodoro", "-i", notifyIcon, summary, body]);
     }
 
-    // a lost history line must not break the timer, so the exit code is ignored;
-    // a file left without a final newline gets one, so lines never run together
+    // a lost history line must not break the timer, so the exit code is ignored.
+    // A new file starts with the header; a file of another version is left alone;
+    // a file left without a final newline gets one, so lines never run together.
     function append(text) {
-        Proc.runCommand("flowmodoro.append." + Date.now(), ["sh", "-c", 'mkdir -p "${1%/*}" && { [ ! -s "$1" ] || [ -z "$(tail -c1 "$1")" ] || echo >> "$1"; } && printf "%s\\n" "$2" >> "$1"', "sh", historyPath, text], () => historyFile.reload(), 0);
+        Proc.runCommand("flowmodoro.append." + Date.now(), ["sh", "-c", 'mkdir -p "${1%/*}" || exit 1; if [ ! -s "$1" ]; then printf "%s\\n" "$3" > "$1"; elif [ "$(head -n1 "$1")" != "$3" ]; then exit 1; elif [ -n "$(tail -c1 "$1")" ]; then echo >> "$1"; fi; printf "%s\\n" "$2" >> "$1"', "sh", historyPath, text, F.HISTORY_HEADER], () => historyFile.reload(), 0);
     }
 
     // `dms ipc call flowmodoro start|takeBreak|stop|status`, for keybinds

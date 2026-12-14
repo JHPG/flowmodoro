@@ -9,31 +9,27 @@ use std::path::PathBuf;
 use crate::phase::{Phase, LATE_NUDGE};
 use crate::tr::tr;
 
-/// The state file and the bells beside it are siblings of one name.
-const STATE_FILE: &str = "flowmodoro";
-
 // Panel runs one applet process per monitor; they share state through this file.
 // Missing file = Idle.
 
+/// A directory, not a file: the Flatpak grants `xdg-run/flowmodoro` as a bind
+/// mount, and a rename onto a mounted file fails. Same path inside and outside
+/// the sandbox, so other shells (the DMS plugin) see the same phase.
 fn state_dir() -> PathBuf {
-    let mut dir = std::env::var_os("XDG_RUNTIME_DIR")
+    std::env::var_os("XDG_RUNTIME_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(std::env::temp_dir);
-    // inside Flatpak only $XDG_RUNTIME_DIR/app/<id> is shared between instances
-    if let Some(id) = std::env::var_os("FLATPAK_ID") {
-        dir = dir.join("app").join(id);
-    }
-    dir
+        .unwrap_or_else(std::env::temp_dir)
+        .join("flowmodoro")
 }
 
-/// The shared directory may not exist yet (Flatpak creates it lazily), and a
-/// missing directory means state and bells fail silently.
+/// The directory may not exist yet, and a missing directory means state and
+/// bells fail silently.
 fn ensure_state_dir() {
     drop(fs::create_dir_all(state_dir()));
 }
 
 fn state_path() -> PathBuf {
-    state_dir().join(STATE_FILE)
+    state_dir().join("state")
 }
 
 /// One-shot bell: a marker file whose existence records that this notification
@@ -55,7 +51,7 @@ impl Bell {
     }
 
     fn path(self) -> PathBuf {
-        state_dir().join(format!("{STATE_FILE}.{}", self.name()))
+        state_dir().join(self.name())
     }
 
     /// true exactly once per break: only the instance that creates the marker
@@ -85,16 +81,24 @@ impl Bell {
     }
 }
 
+/// First line of the state file; format in `docs/file-format.md`.
+const HEADER: &str = "flowmodoro-state 1";
+
 fn encode(p: Phase) -> Option<String> {
     match p {
         Phase::Idle => None,
-        Phase::Focus(t) => Some(format!("focus {}", millis(t))),
-        Phase::Break(s, e) => Some(format!("break {} {}", millis(s), millis(e))),
+        Phase::Focus(t) => Some(format!("{HEADER}\nfocus {}", millis(t))),
+        Phase::Break(s, e) => Some(format!("{HEADER}\nbreak {} {}", millis(s), millis(e))),
     }
 }
 
+/// Any other version reads as Idle: the state only lives until logout.
 fn decode(s: &str) -> Phase {
-    let mut w = s.trim().split(' ');
+    let mut lines = s.lines();
+    if lines.next().map(str::trim) != Some(HEADER) {
+        return Phase::Idle;
+    }
+    let mut w = lines.next().unwrap_or_default().trim().split(' ');
     match (
         w.next().unwrap_or_default(),
         w.next().and_then(at_millis),
@@ -140,9 +144,20 @@ mod tests {
             assert_eq!(decode(&encode(p).unwrap()), p);
         }
         assert_eq!(encode(Phase::Idle), None);
-        assert_eq!(decode("break 1700000000123"), Phase::Idle);
-        assert_eq!(decode("focus 1 2"), Phase::Idle);
-        assert_eq!(decode("garbage"), Phase::Idle);
+        assert_eq!(
+            encode(Phase::Focus(t)).unwrap(),
+            "flowmodoro-state 1\nfocus 1700000000123"
+        );
+        for bad in [
+            "flowmodoro-state 1\nbreak 1700000000123",
+            "flowmodoro-state 1\nfocus 1 2",
+            "flowmodoro-state 1\ngarbage",
+            "focus 1700000000123",
+            "flowmodoro-state 2\nfocus 1700000000123",
+            "",
+        ] {
+            assert_eq!(decode(bad), Phase::Idle, "{bad:?}");
+        }
     }
 
     #[test]

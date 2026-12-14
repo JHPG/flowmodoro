@@ -3,7 +3,7 @@
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 use crate::clock::{at_millis, millis};
@@ -60,9 +60,21 @@ pub(crate) fn decode(line: &str) -> Option<Entry> {
     }
 }
 
-/// Decodes a whole file, skipping lines it can't read.
+/// First line of the history file; format in `docs/file-format.md`.
+const HEADER: &str = "flowmodoro-history 1";
+
+/// A file of this version, or an empty one. Any other is left alone: it may be
+/// a newer version this build can't read, and appending would corrupt it.
+fn is_ours(text: &str) -> bool {
+    text.is_empty() || text.lines().next().map(str::trim) == Some(HEADER)
+}
+
+/// Decodes a whole file, skipping lines it can't read; nothing for a foreign file.
 fn parse(text: &str) -> Vec<Entry> {
-    text.lines().filter_map(decode).collect()
+    if !is_ours(text) {
+        return Vec::new();
+    }
+    text.lines().skip(1).filter_map(decode).collect()
 }
 
 fn non_empty(var: &str) -> Option<PathBuf> {
@@ -72,18 +84,32 @@ fn non_empty(var: &str) -> Option<PathBuf> {
 }
 
 pub(crate) fn path() -> Option<PathBuf> {
-    let data =
-        non_empty("XDG_DATA_HOME").or_else(|| non_empty("HOME").map(|h| h.join(".local/share")))?;
+    // inside Flatpak XDG_DATA_HOME is the sandbox's; the host's is shared with other shells
+    let data = non_empty("HOST_XDG_DATA_HOME")
+        .or_else(|| non_empty("XDG_DATA_HOME"))
+        .or_else(|| non_empty("HOME").map(|h| h.join(".local/share")))?;
     Some(data.join("flowmodoro").join("history"))
 }
 
 /// Errors are ignored, as in `state.rs`: a lost history line must not break the timer.
 pub(crate) fn append(e: &Entry) {
-    let Some(path) = path() else { return };
+    if let Some(path) = path() {
+        append_to(&path, e);
+    }
+}
+
+fn append_to(path: &Path, e: &Entry) {
     if let Some(dir) = path.parent() {
         drop(fs::create_dir_all(dir));
     }
+    let text = fs::read_to_string(path).unwrap_or_default();
+    if !is_ours(&text) {
+        return;
+    }
     if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(path) {
+        if text.is_empty() {
+            drop(writeln!(file, "{HEADER}"));
+        }
         drop(writeln!(file, "{}", encode(e)));
     }
 }
@@ -128,7 +154,7 @@ mod tests {
 
     #[test]
     fn garbage_and_truncated_lines_are_skipped() {
-        let text = "focus 1000 2000\nnonsense\nbreak 1000 300000\n\nbreak 3000 1000 2000 9\n";
+        let text = "flowmodoro-history 1\nfocus 1000 2000\nnonsense\nbreak 1000 300000\n\nbreak 3000 1000 2000 9\n";
         assert_eq!(
             parse(text),
             vec![Entry::Focus {
@@ -136,5 +162,34 @@ mod tests {
                 focus: Duration::from_secs(2),
             }]
         );
+    }
+
+    #[test]
+    fn a_file_of_another_version_is_neither_read_nor_written() {
+        assert_eq!(parse("focus 1000 2000\n"), vec![]);
+        assert_eq!(parse("flowmodoro-history 2\nfocus 1000 2000\n"), vec![]);
+
+        let dir = std::env::temp_dir().join(format!("flowmodoro-history-{}", std::process::id()));
+        let path = dir.join("history");
+        let e = Entry::Focus {
+            start: at(1),
+            focus: Duration::from_secs(2),
+        };
+        append_to(&path, &e);
+        append_to(&path, &e);
+        let ours = fs::read_to_string(&path).unwrap();
+        assert_eq!(
+            ours,
+            "flowmodoro-history 1\nfocus 1000 2000\nfocus 1000 2000\n"
+        );
+        assert_eq!(parse(&ours), vec![e.clone(), e.clone()]);
+
+        fs::write(&path, "flowmodoro-history 2\nwhatever\n").unwrap();
+        append_to(&path, &e);
+        assert_eq!(
+            fs::read_to_string(&path).unwrap(),
+            "flowmodoro-history 2\nwhatever\n"
+        );
+        drop(fs::remove_dir_all(&dir));
     }
 }

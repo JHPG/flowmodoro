@@ -139,11 +139,18 @@ describe("reading", () => {
 describe("files", () => {
     test("the phase survives the round trip, in the applet's format", () => {
         const t = 1_700_000_000_123;
-        expect(F.encodeState({ kind: "focus", start: t })).toBe("focus 1700000000123");
+        expect(F.encodeState({ kind: "focus", start: t })).toBe("flowmodoro-state 1\nfocus 1700000000123");
         for (const p of [{ kind: "focus", start: t }, { kind: "break", start: t, end: t + 600000 }])
             expect(json(F.decodeState(F.encodeState(p)))).toEqual(p);
         expect(F.encodeState({ kind: "idle" })).toBe("");
-        for (const bad of ["break 1700000000123", "focus 1 2", "garbage", ""])
+        for (const bad of [
+            "flowmodoro-state 1\nbreak 1700000000123",
+            "flowmodoro-state 1\nfocus 1 2",
+            "flowmodoro-state 1\ngarbage",
+            "focus 1700000000123",
+            "flowmodoro-state 2\nfocus 1700000000123",
+            "",
+        ])
             expect(F.decodeState(bad).kind).toBe("idle");
     });
 
@@ -153,8 +160,13 @@ describe("files", () => {
             { kind: "break", start: 1_700_000_100_000, earned: 300000, taken: 420000 },
         ];
         for (const x of e) expect(json(F.decodeEntry(F.encodeEntry(x)))).toEqual(x);
-        const text = "focus 1000 2000\nnonsense\nbreak 1000 300000\n\nbreak 3000 1000 2000 9\n";
+        const text = "flowmodoro-history 1\nfocus 1000 2000\nnonsense\nbreak 1000 300000\n\nbreak 3000 1000 2000 9\n";
         expect(json(F.parseHistory(text))).toEqual([{ kind: "focus", start: 1000, focus: 2000 }]);
+    });
+
+    test("a history of another version reads as empty", () => {
+        expect(F.parseHistory("focus 1000 2000\n")).toEqual([]);
+        expect(F.parseHistory("flowmodoro-history 2\nfocus 1000 2000\n")).toEqual([]);
     });
 });
 

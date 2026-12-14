@@ -175,11 +175,15 @@ function panelText(reading) {
 // ---------------------------------------------------------------- state file
 
 /// The shared state file's line, same format as the COSMIC applet; "" for idle.
+// First lines of the state and history files; format in docs/file-format.md.
+var STATE_HEADER = "flowmodoro-state 1";
+var HISTORY_HEADER = "flowmodoro-history 1";
+
 function encodeState(p) {
     if (p.kind === "focus")
-        return "focus " + p.start;
+        return STATE_HEADER + "\nfocus " + p.start;
     if (p.kind === "break")
-        return "break " + p.start + " " + p.end;
+        return STATE_HEADER + "\nbreak " + p.start + " " + p.end;
     return "";
 }
 
@@ -187,8 +191,12 @@ function num(s) {
     return /^\d+$/.test(s) ? parseInt(s, 10) : null;
 }
 
+/// Any other version reads as idle: the state only lives until logout.
 function decodeState(text) {
-    var w = String(text).trim().split(" ");
+    var lines = String(text).split("\n");
+    if (lines[0].trim() !== STATE_HEADER)
+        return IDLE;
+    var w = (lines[1] || "").trim().split(" ");
     if (w[0] === "focus" && w.length === 2 && num(w[1]) !== null)
         return focus(num(w[1]));
     if (w[0] === "break" && w.length === 3 && num(w[1]) !== null && num(w[2]) !== null)
@@ -217,8 +225,12 @@ function decodeEntry(line) {
     return null;
 }
 
+/// Nothing for a file of another version: it may be newer than this build.
 function parseHistory(text) {
-    return String(text).split("\n").map(decodeEntry).filter(function (e) { return e !== null; });
+    var lines = String(text).split("\n");
+    if (lines[0].trim() !== HISTORY_HEADER)
+        return [];
+    return lines.slice(1).map(decodeEntry).filter(function (e) { return e !== null; });
 }
 
 // ---------------------------------------------------------------- stats
