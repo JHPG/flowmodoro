@@ -36,7 +36,11 @@
         "install -Dm0644 data/io.github.jhpg.cosmic-ext-applet-flowmodoro.png -t /app/share/icons/hicolor/256x256/apps/"
       ],
       "sources": [
-        { "type": "dir", "path": "../.." },
+        {
+          "type": "dir",
+          "path": "../..",
+          "skip": ["cosmic/target", "cosmic/flatpak/build", "cosmic/.flatpak-builder", ".morph"]
+        },
         "cargo-sources.json"
       ]
     }
