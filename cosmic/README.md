@@ -1,7 +1,7 @@
 # Flowmodoro for COSMIC
 
 Part of [Flowmodoro](../README.md); the same timer also runs on
-[DankMaterialShell](../dms/README.md), sharing the stats.
+[Dux Modular Shell](../dms/README.md), sharing the stats.
 
 <img src="data/io.github.jhpg.cosmic-ext-applet-flowmodoro.png" width="128" alt="Flowmodoro icon">
 

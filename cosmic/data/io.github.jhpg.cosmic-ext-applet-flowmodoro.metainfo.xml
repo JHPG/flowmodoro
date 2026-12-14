@@ -95,7 +95,7 @@
           <li>New Stats tab: today's focus, sessions, average and longest focus, breaks taken, and the last seven days</li>
           <li>A sleep during a focus ends the focus and counts as rest, never as focus</li>
           <li>Fewer wakeups while idle</li>
-          <li>The timer and the stats are shared with the DankMaterialShell version of Flowmodoro, also when installed as a Flatpak</li>
+          <li>The timer and the stats are shared with the Dux Modular Shell version of Flowmodoro, also when installed as a Flatpak</li>
         </ul>
       </description>
     </release>

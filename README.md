@@ -6,9 +6,9 @@ Unlike Pomodoro's fixed 25-minute blocks, Flowmodoro lets you focus for as long 
 flow. When you stop, you earn a break of **one fifth** of the time you focused
 (50 min of focus → 10 min of break).
 
-| COSMIC | DankMaterialShell |
+| COSMIC | Dux Modular Shell |
 |--------|-------------------|
-| <img src="cosmic/data/screenshot.png" width="320" alt="Flowmodoro popup on COSMIC during a focus"> | <img src="dms/screenshots/popout.png" width="320" alt="Flowmodoro popout on DankMaterialShell during a focus"> |
+| <img src="cosmic/data/screenshot.png" width="320" alt="Flowmodoro popup on COSMIC during a focus"> | <img src="dms/screenshots/popout.png" width="320" alt="Flowmodoro popout on Dux Modular Shell during a focus"> |
 
 ## Features
 
@@ -29,7 +29,7 @@ flow. When you stop, you earn a break of **one fifth** of the time you focused
 - **Stats tab:** today's focus, number of sessions, average and longest focus, breaks taken
   (with the break earned and how many ran late), and bars for the last seven days.
 - **Stats that follow you:** both versions write the same history file, so switching between
-  COSMIC and DankMaterialShell keeps your stats.
+  COSMIC and Dux Modular Shell keeps your stats.
 - **Three languages:** English, Brazilian Portuguese and Spanish.
 
 ## Pick your desktop
@@ -37,7 +37,7 @@ flow. When you stop, you earn a break of **one fifth** of the time you focused
 | Desktop | Folder | Built with | Install |
 |---------|--------|------------|---------|
 | [COSMIC](https://system76.com/cosmic) | [`cosmic/`](cosmic/README.md) | Rust, libcosmic | COSMIC Store (once published), Flatpak or from source |
-| [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | [`dms/`](dms/README.md) | QML, JavaScript | from source |
+| [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | [`dms/`](dms/README.md) | QML, JavaScript | from source |
 
 Both versions read and write the same files:
 

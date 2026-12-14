@@ -5,7 +5,7 @@ One timer, one implementation per desktop:
 | Folder | What | Agent notes |
 |--------|------|-------------|
 | `cosmic/` | COSMIC panel applet, Rust | [`cosmic/AGENTS.md`](cosmic/AGENTS.md) |
-| `dms/` | DankMaterialShell plugin, QML + JS | [`dms/README.md`](dms/README.md#development) |
+| `dms/` | Dux Modular Shell plugin, QML + JS | [`dms/README.md`](dms/README.md#development) |
 | `docs/` | shared file format, ADRs | |
 
 - **The logic exists twice** (`cosmic/src/`, `dms/Flowmodoro.js`). A behaviour change or a bug

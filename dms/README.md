@@ -1,15 +1,15 @@
-# Flowmodoro for DankMaterialShell
+# Flowmodoro for Dux Modular Shell
 
 Part of [Flowmodoro](../README.md); the same timer also runs on [COSMIC](../cosmic/README.md),
 sharing the stats.
 
-A [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) (DMS) plugin: a bar pill
+A [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) (DMS) plugin: a bar pill
 that shows an icon while idle and the clock during a phase, with a popout holding the *Timer* and
 *Stats* tabs.
 
 | Bar pill | Popout |
 |----------|--------|
-| ![Flowmodoro pill in the DankBar during a focus](screenshots/bar.png) | ![Flowmodoro popout on the Timer tab](screenshots/popout.png) |
+| ![Flowmodoro pill in the bar during a focus](screenshots/bar.png) | ![Flowmodoro popout on the Timer tab](screenshots/popout.png) |
 
 ## Features
 
@@ -45,7 +45,7 @@ Requirements: DMS 1.6.0 or newer and `notify-send` (package `libnotify`).
 1. **Clone:** `git clone https://github.com/JHPG/flowmodoro.git`.
 2. **Link the plugin:** `ln -sfn "$PWD/flowmodoro/dms" ~/.config/dms/plugins/flowmodoro`.
 3. **Enable it:** Settings → Plugins → Flowmodoro.
-4. **Add it to a bar:** Settings → DankBar layout → Flowmodoro.
+4. **Add it to a bar:** Settings → Bars, then add Flowmodoro to the bar widgets.
 
 With [`just`](https://github.com/casey/just), `just install` in this folder does steps 2 and 3.
 
