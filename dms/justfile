@@ -9,5 +9,6 @@ install:
     ln -sfn {{justfile_directory()}} {{plugin_dir}}
     dms ipc call plugins enable flowmodoro
 
+# restart the shell: `plugins reload` keeps the daemon's old QML cached
 reload:
-    dms ipc call plugins reload flowmodoro
+    dms restart
