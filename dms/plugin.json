@@ -13,6 +13,5 @@
         "widget": "./FlowmodoroWidget.qml"
     },
     "requires_dms": ">=1.6.0",
-    "requires": ["notify-send"],
     "permissions": ["settings_read", "process"]
 }

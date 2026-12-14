@@ -21,6 +21,9 @@ Item {
 
     property var phase: F.IDLE
     property var history: []
+    // the history file as last read or written; "" when there is none yet, null
+    // when it couldn't be read (FileView's `loaded` stays false for a file it created)
+    property var historyText: null
     // refreshed every tick, so everything bound to `reading` moves with the clock
     property real now: Date.now()
     readonly property var reading: F.read(phase, now)
@@ -89,14 +92,18 @@ Item {
     }
 
     function notify(summary, body) {
-        Quickshell.execDetached(["notify-send", "-a", "Flowmodoro", "-i", notifyIcon, summary, body]);
+        Quickshell.execDetached(["dms", "notify", "-a", "Flowmodoro", "-i", notifyIcon, summary, body]);
     }
 
-    // a lost history line must not break the timer, so the exit code is ignored.
-    // A new file starts with the header; a file of another version is left alone;
-    // a file left without a final newline gets one, so lines never run together.
-    function append(text) {
-        Proc.runCommand("flowmodoro.append." + Date.now(), ["sh", "-c", 'mkdir -p "${1%/*}" || exit 1; if [ ! -s "$1" ]; then printf "%s\\n" "$3" > "$1"; elif [ "$(head -n1 "$1")" != "$3" ]; then exit 1; elif [ -n "$(tail -c1 "$1")" ]; then echo >> "$1"; fi; printf "%s\\n" "$2" >> "$1"', "sh", historyPath, text, F.HISTORY_HEADER], () => historyFile.reload(), 0);
+    // The file is rewritten whole, so only from the content this daemon last read
+    // or wrote: after a failed read the line is dropped, never the file. A file of
+    // another version is left alone. A lost line must not break the timer.
+    function append(lines) {
+        if (historyText === null || !F.historyWritable(historyText))
+            return;
+        historyText = F.appendHistory(historyText, lines);
+        history = F.parseHistory(historyText);
+        historyFile.setText(historyText);
     }
 
     // `dms ipc call flowmodoro start|takeBreak|stop|status`, for keybinds
@@ -133,8 +140,14 @@ Item {
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-        onLoaded: root.history = F.parseHistory(text())
-        onLoadFailed: root.history = []
+        onLoaded: {
+            root.historyText = text();
+            root.history = F.parseHistory(root.historyText);
+        }
+        onLoadFailed: error => {
+            root.historyText = error === FileViewError.FileNotFound ? "" : null;
+            root.history = [];
+        }
     }
 
     // idle has nothing to tick for; a focus ticks to spot sleeps, a break for its bells

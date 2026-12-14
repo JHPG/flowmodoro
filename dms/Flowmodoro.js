@@ -225,6 +225,20 @@ function decodeEntry(line) {
     return null;
 }
 
+/// true for an empty file or one of this version: anything else may be newer
+/// than this build, and writing to it would corrupt it.
+function historyWritable(text) {
+    return text === "" || String(text).split("\n")[0].trim() === HISTORY_HEADER;
+}
+
+/// The whole file after appending `lines` (entries joined by "\n"): a new file
+/// starts with the header, and a last line missing its newline gets one.
+function appendHistory(text, lines) {
+    if (text === "")
+        return HISTORY_HEADER + "\n" + lines + "\n";
+    return text + (text.endsWith("\n") ? "" : "\n") + lines + "\n";
+}
+
 /// Nothing for a file of another version: it may be newer than this build.
 function parseHistory(text) {
     var lines = String(text).split("\n");

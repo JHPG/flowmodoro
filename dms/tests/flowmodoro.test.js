@@ -164,6 +164,21 @@ describe("files", () => {
         expect(json(F.parseHistory(text))).toEqual([{ kind: "focus", start: 1000, focus: 2000 }]);
     });
 
+    test("appending starts a new file with the header and never joins two lines", () => {
+        expect(F.appendHistory("", "focus 1 2")).toBe("flowmodoro-history 1\nfocus 1 2\n");
+        expect(F.appendHistory("flowmodoro-history 1\nfocus 1 2\n", "focus 3 4\nbreak 5 6 7"))
+            .toBe("flowmodoro-history 1\nfocus 1 2\nfocus 3 4\nbreak 5 6 7\n");
+        expect(F.appendHistory("flowmodoro-history 1\nfocus 1 2", "focus 3 4"))
+            .toBe("flowmodoro-history 1\nfocus 1 2\nfocus 3 4\n");
+    });
+
+    test("only an empty file or one of this version is written to", () => {
+        expect(F.historyWritable("")).toBe(true);
+        expect(F.historyWritable("flowmodoro-history 1\nfocus 1 2\n")).toBe(true);
+        expect(F.historyWritable("flowmodoro-history 2\n")).toBe(false);
+        expect(F.historyWritable("focus 1 2\n")).toBe(false);
+    });
+
     test("a history of another version reads as empty", () => {
         expect(F.parseHistory("focus 1000 2000\n")).toEqual([]);
         expect(F.parseHistory("flowmodoro-history 2\nfocus 1000 2000\n")).toEqual([]);

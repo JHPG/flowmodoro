@@ -22,7 +22,7 @@ that shows an icon while idle and the clock during a phase, with a popout holdin
 - **Fix a timer you forgot to start:** click the hours, minutes or seconds in the popout clock,
   type the right value and press <kbd>Enter</kbd>; <kbd>Esc</kbd> cancels. Editing while idle
   starts a focus with that time already counted.
-- **Notifications** (through `notify-send`): when a break starts, when it ends, and once more if
+- **Notifications** (in the DMS notification center): when a break starts, when it ends, and once more if
   you're still on it 5 minutes later.
 - **Sleep counts as rest:** if the computer sleeps during a focus, the focus ends when it went to
   sleep and the break starts there.
@@ -40,7 +40,7 @@ that shows an icon while idle and the clock during a phase, with a popout holdin
 
 ## Install
 
-Requirements: DMS 1.6.0 or newer and `notify-send` (package `libnotify`).
+Requirements: DMS 1.6.0 or newer.
 
 1. **Clone:** `git clone https://github.com/JHPG/flowmodoro.git`.
 2. **Link the plugin:** `ln -sfn "$PWD/flowmodoro/dms" ~/.config/dms/plugins/flowmodoro`.
