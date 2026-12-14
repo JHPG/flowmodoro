@@ -3,11 +3,10 @@
   <id>io.github.jhpg.cosmic-ext-applet-flowmodoro</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  <project_group>COSMIC</project_group>
   <name>Flowmodoro</name>
-  <summary>Flowmodoro focus timer for the COSMIC panel</summary>
-  <summary xml:lang="pt-BR">Temporizador Flowmodoro para o painel do COSMIC</summary>
-  <summary xml:lang="es">Temporizador Flowmodoro para el panel de COSMIC</summary>
+  <summary>Flowmodoro focus timer for the COSMIC™ desktop</summary>
+  <summary xml:lang="pt-BR">Temporizador Flowmodoro para o desktop COSMIC™</summary>
+  <summary xml:lang="es">Temporizador Flowmodoro para el escritorio COSMIC™</summary>
   <developer id="io.github.jhpg">
     <name>Jorge Garcia</name>
   </developer>

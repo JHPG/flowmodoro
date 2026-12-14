@@ -1,12 +1,12 @@
-# Flowmodoro for COSMIC
+# Flowmodoro for the COSMIC™ desktop
 
 Part of [Flowmodoro](../README.md); the same timer also runs on
 [Dux Modular Shell](../dms/README.md), sharing the stats.
 
 <img src="data/io.github.jhpg.cosmic-ext-applet-flowmodoro.png" width="128" alt="Flowmodoro icon">
 
-A Flowmodoro timer applet for the
-[COSMIC](https://system76.com/cosmic) desktop panel.
+A Flowmodoro timer applet for the panel of the [COSMIC™](https://system76.com/cosmic) desktop.
+A community project, not affiliated with or endorsed by System76.
 
 Unlike Pomodoro's fixed 25-minute blocks, Flowmodoro lets you focus for as long as you are in
 flow. When you stop, you earn a break of **one fifth** of the time you focused
