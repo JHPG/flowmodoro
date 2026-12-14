@@ -7,19 +7,36 @@ A [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) (DMS) pl
 that shows an icon while idle and the clock during a phase, with a popout holding the *Timer* and
 *Stats* tabs.
 
-## How it works
+| Bar pill | Popout |
+|----------|--------|
+| ![Flowmodoro pill in the DankBar during a focus](screenshots/bar.png) | ![Flowmodoro popout on the Timer tab](screenshots/popout.png) |
 
-The timer behaves as in the [COSMIC applet](../cosmic/README.md#how-it-works): focus as long as
-you like, earn a break of one fifth, edit the clock if you started late, get notified when the
-break starts, ends, and 5 minutes after it ended.
+## Features
 
-- **One timer per shell:** a daemon owns the timer; every monitor's pill shows it.
-- **Survives `dms restart`:** the phase is kept in `$XDG_RUNTIME_DIR/flowmodoro/state`.
-- **Stats:** every finished focus and break goes to `$XDG_DATA_HOME/flowmodoro/history`, the same
-  file as the COSMIC applet ([format](../docs/file-format.md)).
+- **Focus without a fixed block:** start a focus and stop when you're done; the break you earn is
+  one fifth of the focus.
+- **Live clock in the bar:** an icon while idle, the elapsed time during a focus, the remaining
+  time during a break. Works on horizontal and vertical bars.
+- **Breaks that wait for you:** a break never ends by itself. Once it runs out the pill counts up
+  (`+mm:ss`) and the popout shows how late you are, until you press *End break*.
+- **Fix a timer you forgot to start:** click the hours, minutes or seconds in the popout clock,
+  type the right value and press <kbd>Enter</kbd>; <kbd>Esc</kbd> cancels. Editing while idle
+  starts a focus with that time already counted.
+- **Notifications** (through `notify-send`): when a break starts, when it ends, and once more if
+  you're still on it 5 minutes later.
+- **Sleep counts as rest:** if the computer sleeps during a focus, the focus ends when it went to
+  sleep and the break starts there.
+- **One timer for every monitor:** a daemon owns the timer and every bar's pill shows it. The
+  phase is kept in `$XDG_RUNTIME_DIR/flowmodoro/state`, so it survives `dms restart`.
+- **Stats tab:** today's focus, number of sessions, average and longest focus, breaks taken (with
+  the break earned and how many ran late), and bars for the last seven days.
+- **Stats shared with COSMIC:** every finished focus and break goes to
+  `$XDG_DATA_HOME/flowmodoro/history`, the same file as the COSMIC applet
+  ([format](../docs/file-format.md)).
+- **Keybinds:** `dms ipc call flowmodoro start|takeBreak|stop|status`, for example in Hyprland:
+  `bind = SUPER, F, exec, dms ipc call flowmodoro start`.
 - **Language:** follows the DMS locale (Settings → Locale). English, Brazilian Portuguese and
   Spanish; translations in [`translations/`](translations).
-- **Keybinds:** `dms ipc call flowmodoro start|takeBreak|stop|status`.
 
 ## Install
 
@@ -38,7 +55,7 @@ From `dms/`:
 
 ```sh
 just test         # the logic's unit tests (bun)
-just reload       # reload the plugin after an edit
+just reload       # restart DMS after an edit (a plugin reload keeps the old daemon code)
 ```
 
 The logic lives in [`Flowmodoro.js`](Flowmodoro.js): pure functions, no QML and no IO, tested in

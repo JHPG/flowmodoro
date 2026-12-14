@@ -44,9 +44,9 @@ flow. When you stop, you earn a break of **one fifth** of the time you focused
   state through a small file in `$XDG_RUNTIME_DIR/flowmodoro/`, so every panel shows the same
   timer. The timer survives panel restarts and resets on logout.
 - **Timer and Stats tabs:** the popup has a *Timer* tab (above) and a *Stats* tab: today's focus
-  in a hero card, a grid of tiles for sessions, average, longest, and breaks earned and taken
-  (with late breaks), bars for the last seven days of focus, and bars for how the sessions split
-  into short (under 25 min), medium and long (50 min or more). Every finished focus and break is appended to `$XDG_DATA_HOME/flowmodoro/history`
+  in a hero card, a grid of tiles for sessions, average, longest and breaks taken (with the break
+  earned and how many ran late), and bars for the last seven days of focus. Every finished focus
+  and break is appended to `$XDG_DATA_HOME/flowmodoro/history`
   ([format](../docs/file-format.md))
   (`~/.local/share` by default; the host's, also under Flatpak), so the stats survive logout. The Stats tab re-reads the file
   whenever it changes, so it stays live while open. A focus ended with *Reset* isn't kept.
