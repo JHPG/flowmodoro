@@ -47,9 +47,9 @@
   </description>
   <launchable type="desktop-id">io.github.jhpg.cosmic-ext-applet-flowmodoro.desktop</launchable>
   <icon type="stock">io.github.jhpg.cosmic-ext-applet-flowmodoro</icon>
-  <url type="homepage">https://github.com/JHPG/cosmic-ext-applet-flowmodoro</url>
-  <url type="bugtracker">https://github.com/JHPG/cosmic-ext-applet-flowmodoro/issues</url>
-  <url type="vcs-browser">https://github.com/JHPG/cosmic-ext-applet-flowmodoro</url>
+  <url type="homepage">https://github.com/JHPG/flowmodoro</url>
+  <url type="bugtracker">https://github.com/JHPG/flowmodoro/issues</url>
+  <url type="vcs-browser">https://github.com/JHPG/flowmodoro</url>
   <content_rating type="oars-1.1"/>
   <branding>
     <color type="primary" scheme_preference="light">#fffffe</color>
@@ -57,19 +57,19 @@
   </branding>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/JHPG/cosmic-ext-applet-flowmodoro/main/data/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/JHPG/flowmodoro/main/cosmic/data/screenshot.png</image>
       <caption>Flowmodoro popup during a focus session</caption>
       <caption xml:lang="pt-BR">Popup do Flowmodoro durante uma sessão de foco</caption>
       <caption xml:lang="es">Popup de Flowmodoro durante una sesión de concentración</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/JHPG/cosmic-ext-applet-flowmodoro/main/data/screenshot-edit.png</image>
+      <image>https://raw.githubusercontent.com/JHPG/flowmodoro/main/cosmic/data/screenshot-edit.png</image>
       <caption>Click the minutes or seconds to fix a timer you forgot to start</caption>
       <caption xml:lang="pt-BR">Clique nos minutos ou segundos para corrigir um timer que esqueceu de iniciar</caption>
       <caption xml:lang="es">Haz clic en los minutos o segundos para corregir un temporizador que olvidaste iniciar</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/JHPG/cosmic-ext-applet-flowmodoro/main/data/screenshot-break.png</image>
+      <image>https://raw.githubusercontent.com/JHPG/flowmodoro/main/cosmic/data/screenshot-break.png</image>
       <caption>Break countdown, one fifth of the focus time</caption>
       <caption xml:lang="pt-BR">Contagem da pausa, um quinto do tempo de foco</caption>
       <caption xml:lang="es">Cuenta atrás del descanso, una quinta parte del tiempo de concentración</caption>

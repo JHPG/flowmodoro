@@ -4,7 +4,7 @@ version = "0.2.1"
 edition = "2021"
 description = "Flowmodoro focus timer applet for the COSMIC panel"
 license = "GPL-3.0-only"
-repository = "https://github.com/JHPG/cosmic-ext-applet-flowmodoro"
+repository = "https://github.com/JHPG/flowmodoro"
 
 [dependencies]
 notify-rust = "4.11"

@@ -1,0 +1,13 @@
+plugin_dir := env_var('HOME') / ".config/dms/plugins/flowmodoro"
+
+# test the plugin's JS logic (TZ fixed so the stats' day boundaries are stable)
+test:
+    TZ=UTC bun test
+
+# link the plugin into DMS and enable it; add "flowmodoro" to a bar in Settings
+install:
+    ln -sfn {{justfile_directory()}} {{plugin_dir}}
+    dms ipc call plugins enable flowmodoro
+
+reload:
+    dms ipc call plugins reload flowmodoro

@@ -1,7 +1,8 @@
 # Flowmodoro
 
-The timer a COSMIC panel applet shows: focus for as long as you like, then a break
-you earn in proportion. One shared state for the whole session.
+The timer a desktop panel shows (the COSMIC applet, the DMS plugin): focus for as
+long as you like, then a break you earn in proportion. One shared state for the
+whole session.
 
 ## Language
 

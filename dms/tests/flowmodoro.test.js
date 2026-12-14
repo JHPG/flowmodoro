@@ -1,4 +1,4 @@
-// Ports of the Rust unit tests. Run with `just dms-test` (TZ=UTC, so the day
+// Ports of the Rust unit tests. Run with `just test` in dms/ (TZ=UTC, so the day
 // boundaries in the stats tests are fixed).
 import { test, expect, describe } from "bun:test";
 import { readFileSync } from "node:fs";
