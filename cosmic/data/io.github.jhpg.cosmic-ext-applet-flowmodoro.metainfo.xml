@@ -89,6 +89,16 @@
     <keyword>focus</keyword>
   </keywords>
   <releases>
+    <release version="0.3.0" date="2026-12-14">
+      <description>
+        <ul>
+          <li>New Stats tab: today's focus, sessions, average and longest focus, breaks taken, and the last seven days</li>
+          <li>A sleep during a focus ends the focus and counts as rest, never as focus</li>
+          <li>Fewer wakeups while idle</li>
+          <li>The timer and the stats are shared with the DankMaterialShell version of Flowmodoro, also when installed as a Flatpak</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-10-02">
       <description>
         <ul>
