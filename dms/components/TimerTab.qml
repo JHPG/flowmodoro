@@ -15,7 +15,7 @@ Column {
     // part being edited: its unit in seconds, 0 for none
     property int editingUnit: 0
     property string typed: ""
-    readonly property var typedValue: editingUnit > 0 ? F.parsePart(editingUnit, typed) : null
+    readonly property var typedValue: editingUnit > 0 ? F.parsePart(reading.clock, editingUnit, typed) : null
 
     function startEdit(unit) {
         typed = "";
@@ -101,6 +101,8 @@ Column {
                 required property int index
                 readonly property int unit: root.clockParts[index] ? root.clockParts[index][0] : 1
                 readonly property bool editing: root.editingUnit === unit
+                // the leftmost part can take up to 4 digits (1439 minutes)
+                readonly property real fieldWidth: Theme.fontSizeDisplay * (index === 0 ? 3 : 2)
                 height: clock.height
 
                 StyledText {
@@ -135,9 +137,9 @@ Column {
                     active: part.editing
                     visible: active
                     anchors.verticalCenter: parent.verticalCenter
-                    width: active ? Theme.fontSizeDisplay * 2 : 0
+                    width: active ? part.fieldWidth : 0
                     sourceComponent: DTextField {
-                        width: Theme.fontSizeDisplay * 2
+                        width: part.fieldWidth
                         font.pixelSize: Theme.fontSizeXLarge
                         placeholderText: root.clockParts[part.index] ? root.clockParts[part.index][1] : ""
                         isError: text.length > 0 && root.typedValue === null

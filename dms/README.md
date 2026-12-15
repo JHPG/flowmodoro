@@ -20,8 +20,9 @@ that shows an icon while idle and the clock during a phase, with a popout holdin
 - **Breaks that wait for you:** a break never ends by itself. Once it runs out the pill counts up
   (`+mm:ss`) and the popout shows how late you are, until you press *End break*.
 - **Fix a timer you forgot to start:** click the hours, minutes or seconds in the popout clock,
-  type the right value and press <kbd>Enter</kbd>; <kbd>Esc</kbd> cancels. Editing while idle
-  starts a focus with that time already counted.
+  type the right value and press <kbd>Enter</kbd>; <kbd>Esc</kbd> cancels. Under an hour, `120`
+  in the minutes makes two hours. Editing while idle starts a focus with that time already
+  counted.
 - **Notifications** (in the DMS notification center): when a break starts, when it ends, and once more if
   you're still on it 5 minutes later.
 - **Sleep counts as rest:** if the computer sleeps during a focus, the focus ends when it went to

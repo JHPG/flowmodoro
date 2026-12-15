@@ -30,8 +30,9 @@ flow. When you stop, you earn a break of **one fifth** of the time you focused
   you have accrued so far.
 - **Forgot to start the timer?** Click the minutes or seconds in the popup clock, type the
   correct value and press <kbd>Enter</kbd> or ✔. <kbd>Esc</kbd> cancels. Editing while idle
-  starts a focus session with that much time already counted. Each part holds only what it
-  can: 00–59 for minutes and seconds, 00–23 for hours, so nothing carries into the next part.
+  starts a focus session with that much time already counted. The leftmost part takes
+  anything up to a day: under an hour, type `120` in the minutes for two hours. The other parts
+  hold 00–59, so nothing carries into the next part.
 - **Still resting?** The break doesn't end by itself. Once it's over the panel counts up (`+mm:ss`)
   and the popup captions it `Late by: mm:ss`, so you can see how far over you are. The break only
   ends when you press *End break*.

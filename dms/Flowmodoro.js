@@ -54,14 +54,17 @@ function setPart(elapsedMs, unit, v) {
     return (e - cur * unit + v * unit) * 1000;
 }
 
-/// Typed value for one clock part, capped to what that part can hold: 0..59 for
-/// minutes and seconds, 0..23 for hours. null for anything else.
-function parsePart(unit, text) {
+/// Typed value for one part of the clock showing `clockMs`. The leftmost part
+/// takes anything up to a day (under an hour, 120 minutes makes 2:00:00), since
+/// there is no part to its left to carry into; the others hold only 0..59.
+/// null for anything else.
+function parsePart(clockMs, unit, text) {
     var t = String(text).trim();
     if (!/^\d+$/.test(t))
         return null;
     var v = parseInt(t, 10);
-    return v < (unit === 3600 ? 24 : 60) ? v : null;
+    var leftmost = parts(clockMs)[0][0] === unit;
+    return v < (leftmost ? 86400 / unit : 60) ? v : null;
 }
 
 // ---------------------------------------------------------------- phase machine

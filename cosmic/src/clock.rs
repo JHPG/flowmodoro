@@ -43,7 +43,7 @@ pub(crate) fn fmt(d: Duration) -> String {
 }
 
 /// Replace one part (h, min or s) of `elapsed` with `v`; other parts unchanged.
-/// `parse_part` caps `v` per unit, so a part never carries into its neighbour.
+/// `parse_part` caps `v`, so only the leftmost part can grow past its unit.
 pub(crate) fn set_part(elapsed: Duration, unit: u64, v: u64) -> Duration {
     let e = elapsed.as_secs();
     let cur = if unit == 3600 {
@@ -54,11 +54,14 @@ pub(crate) fn set_part(elapsed: Duration, unit: u64, v: u64) -> Duration {
     Duration::from_secs(e - cur * unit + v * unit)
 }
 
-/// Typed value for one clock part, capped to what that part can hold: 0..=59 for
-/// minutes and seconds, 0..=23 for hours. A value the clock can't hold is
-/// rejected, which leaves the confirm button disabled.
-pub(crate) fn parse_part(unit: u64, s: &str) -> Option<u64> {
-    let limit = if unit == 3600 { 24 } else { 60 };
+/// Typed value for one part of the clock showing `clock`. The leftmost part takes
+/// anything up to a day (under an hour, 120 minutes makes 2:00:00), since there is
+/// no part to its left to carry into; the others hold only what their unit can:
+/// 0..=59. A value the clock can't hold is rejected, which leaves the confirm
+/// button disabled.
+pub(crate) fn parse_part(clock: Duration, unit: u64, s: &str) -> Option<u64> {
+    let leftmost = parts(clock).first().is_some_and(|&(u, _)| u == unit);
+    let limit = if leftmost { 86_400 / unit } else { 60 };
     s.trim().parse().ok().filter(|&v| v < limit)
 }
 
@@ -74,20 +77,37 @@ mod tests {
 
     #[test]
     fn a_part_holds_only_what_its_unit_can_hold() {
-        assert_eq!(parse_part(60, " 25 "), Some(25));
-        assert_eq!(parse_part(60, "59"), Some(59));
-        assert_eq!(parse_part(60, "60"), None);
-        assert_eq!(parse_part(1, "60"), None);
-        assert_eq!(parse_part(3600, "23"), Some(23));
-        assert_eq!(parse_part(3600, "24"), None);
-        assert_eq!(parse_part(60, "-5"), None);
-        assert_eq!(parse_part(60, "99999999999999999"), None);
+        let d = |s| Duration::from_secs(s);
+        // 1:02:05: hours lead, minutes and seconds hold 0..=59
+        let long = d(3725);
+        assert_eq!(parse_part(long, 60, " 25 "), Some(25));
+        assert_eq!(parse_part(long, 60, "59"), Some(59));
+        assert_eq!(parse_part(long, 60, "60"), None);
+        assert_eq!(parse_part(long, 1, "60"), None);
+        assert_eq!(parse_part(long, 3600, "23"), Some(23));
+        assert_eq!(parse_part(long, 3600, "24"), None);
+        assert_eq!(parse_part(long, 60, "-5"), None);
+        assert_eq!(parse_part(long, 60, "99999999999999999"), None);
 
         // 05:30 → minutes=25 → 25:30, and no carry into the hours
-        let d = |s| Duration::from_secs(s);
         assert_eq!(fmt(set_part(d(330), 60, 25)), "25:30");
         assert_eq!(fmt(set_part(d(20000), 60, 59)), "5:59:20");
         assert_eq!(fmt(set_part(d(3725), 1, 0)), "1:02:00");
         assert_eq!(fmt(set_part(d(3725), 3600, 2)), "2:02:05");
+    }
+
+    #[test]
+    fn under_an_hour_the_minutes_reach_past_sixty() {
+        let d = |s| Duration::from_secs(s);
+        // 05:12, focus started two hours ago: type 120 in the minutes
+        let short = d(312);
+        assert_eq!(parse_part(short, 60, "120"), Some(120));
+        assert_eq!(fmt(set_part(short, 60, 120)), "2:00:12");
+        assert_eq!(parse_part(short, 60, "1439"), Some(1439));
+        assert_eq!(parse_part(short, 60, "1440"), None);
+        assert_eq!(parse_part(short, 1, "60"), None);
+        // idle: 00:00
+        assert_eq!(fmt(set_part(d(0), 60, 90)), "1:30:00");
+        assert_eq!(parse_part(d(0), 60, "90"), Some(90));
     }
 }

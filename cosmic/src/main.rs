@@ -167,11 +167,10 @@ impl cosmic::Application for Applet {
             Message::Do(action) => Msg::Act(action),
             // a value the clock can't hold keeps the editor open to be fixed
             Message::EditConfirm => {
-                let Some((unit, value)) = self
-                    .editing
-                    .as_ref()
-                    .and_then(|(u, t)| parse_part(*u, t).map(|v| (*u, v)))
-                else {
+                let Some((unit, value)) = self.editing.as_ref().and_then(|(u, t)| {
+                    let clock = self.phase.read(SystemTime::now()).clock;
+                    parse_part(clock, *u, t).map(|v| (*u, v))
+                }) else {
                     return Task::none();
                 };
                 self.editing = None;
@@ -310,7 +309,8 @@ impl Applet {
                         52.0.into(),
                     ))
                     .padding([0, 6])
-                    .width(Length::Fixed(56.))
+                    // the leftmost part can take up to 4 digits (1439 minutes)
+                    .width(Length::Fixed(if i == 0 { 96. } else { 56. }))
                     .into(),
                 _ if read.editable => widget::button::custom(widget::text::title1(text))
                     .class(cosmic::theme::Button::Text)
@@ -323,7 +323,9 @@ impl Applet {
         if let Some((unit, typed)) = &self.editing {
             clock = clock.push(
                 widget::button::icon(widget::icon::from_name("object-select-symbolic"))
-                    .on_press_maybe(parse_part(*unit, typed).map(|_| Message::EditConfirm)),
+                    .on_press_maybe(
+                        parse_part(read.clock, *unit, typed).map(|_| Message::EditConfirm),
+                    ),
             );
         }
         let buttons = read

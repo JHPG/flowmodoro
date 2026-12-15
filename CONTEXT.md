@@ -36,8 +36,9 @@ after it ended. Five minutes today.
 _Avoid_: Reminder, second bell
 
 **Clock part**:
-One editable field of the clock — hours, minutes or seconds — holding only what
-its unit can hold, so a part never carries into its neighbour.
+One editable field of the clock — hours, minutes or seconds. The leftmost part
+holds up to a day; the others hold only what their unit can, so a part never
+carries into its neighbour.
 _Avoid_: Field, segment, digit
 
 **Reading**:

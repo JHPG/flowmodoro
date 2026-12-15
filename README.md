@@ -19,7 +19,8 @@ flow. When you stop, you earn a break of **one fifth** of the time you focused
 - **Breaks that wait for you:** a break never ends by itself. Once it runs out the panel counts up
   (`+mm:ss`) and the popup shows how late you are, until you press *End break*.
 - **Fix a timer you forgot to start:** click the hours, minutes or seconds in the popup clock and
-  type the right value. Editing while idle starts a focus with that time already counted.
+  type the right value; under an hour, `120` in the minutes makes two hours. Editing while idle
+  starts a focus with that time already counted.
 - **Notifications:** when a break starts, when it ends, and once more if you're still on it
   5 minutes later.
 - **Sleep counts as rest:** if the computer sleeps during a focus, the focus ends when it went to

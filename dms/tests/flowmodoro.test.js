@@ -24,20 +24,35 @@ describe("clock", () => {
     });
 
     test("a part holds only what its unit can hold", () => {
-        expect(F.parsePart(60, " 25 ")).toBe(25);
-        expect(F.parsePart(60, "59")).toBe(59);
-        expect(F.parsePart(60, "60")).toBeNull();
-        expect(F.parsePart(1, "60")).toBeNull();
-        expect(F.parsePart(3600, "23")).toBe(23);
-        expect(F.parsePart(3600, "24")).toBeNull();
-        expect(F.parsePart(60, "-5")).toBeNull();
-        expect(F.parsePart(60, "")).toBeNull();
-        expect(F.parsePart(60, "99999999999999999")).toBeNull();
+        // 1:02:05: hours lead, minutes and seconds hold 0..59
+        const long = s(3725);
+        expect(F.parsePart(long, 60, " 25 ")).toBe(25);
+        expect(F.parsePart(long, 60, "59")).toBe(59);
+        expect(F.parsePart(long, 60, "60")).toBeNull();
+        expect(F.parsePart(long, 1, "60")).toBeNull();
+        expect(F.parsePart(long, 3600, "23")).toBe(23);
+        expect(F.parsePart(long, 3600, "24")).toBeNull();
+        expect(F.parsePart(long, 60, "-5")).toBeNull();
+        expect(F.parsePart(long, 60, "")).toBeNull();
+        expect(F.parsePart(long, 60, "99999999999999999")).toBeNull();
 
         expect(F.fmt(F.setPart(s(330), 60, 25))).toBe("25:30");
         expect(F.fmt(F.setPart(s(20000), 60, 59))).toBe("5:59:20");
         expect(F.fmt(F.setPart(s(3725), 1, 0))).toBe("1:02:00");
         expect(F.fmt(F.setPart(s(3725), 3600, 2))).toBe("2:02:05");
+    });
+
+    test("under an hour the minutes reach past sixty", () => {
+        // 05:12, focus started two hours ago: type 120 in the minutes
+        const short = s(312);
+        expect(F.parsePart(short, 60, "120")).toBe(120);
+        expect(F.fmt(F.setPart(short, 60, 120))).toBe("2:00:12");
+        expect(F.parsePart(short, 60, "1439")).toBe(1439);
+        expect(F.parsePart(short, 60, "1440")).toBeNull();
+        expect(F.parsePart(short, 1, "60")).toBeNull();
+        // idle: 00:00
+        expect(F.parsePart(0, 60, "90")).toBe(90);
+        expect(F.fmt(F.setPart(0, 60, 90))).toBe("1:30:00");
     });
 });
 
